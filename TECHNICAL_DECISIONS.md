@@ -13,6 +13,17 @@ Questo registro distingue le **decisioni documentate** dalle **scelte dedotte da
 | TD-005 | Non documentata | Dedotta dalla configurazione | Mantenere un ambiente PlatformIO per upload standard e uno per OTA. | Secondo environment esteso dal primo e configurato con protocollo OTA. | Criteri di scelta e alternative: non documentati. |
 | TD-006 | Non documentata | Dedotta dal firmware | Avviare un access point e consentire anche la connessione station; il provisioning runtime è impostato come session-only tramite `WiFi.persistent(false)`. | Commenti nel firmware sulla non persistenza delle credenziali Wi-Fi runtime; codice di fallback e provisioning. | Politica di sicurezza complessiva e alternative: da verificare. Non registrare valori di credenziali. |
 
+## Scelte di progetto riportate
+
+La data di aggiornamento di queste voci è 2026-12-07; non sostituisce la data originale della scelta. Una scelta di progetto non certifica l'implementazione.
+
+| ID | Stato | Scelta | Limite |
+| --- | --- | --- | --- |
+| TD-007 | Baseline MK1 | Mantenere corpo inferiore e gambe Sesame; sviluppare una testa personalizzata. | Il vano batteria è un intervento separato, ancora aperto. |
+| TD-008 | Scelta MK1 | Display piatto nella testa con calotta curva; presa USB-C di ricarica sul retro; spegnimento fisico con interruttore bistabile. | Ingombri, supporti, accessibilità e cablaggio da verificare. |
+| TD-009 | Direzione MK1, non finalizzata | Valutare pacco 2S (7,4 V nominali) con ricarica/protezione e misura di temperatura; usare moduli pronti per MK1. | Vincolo iniziale circa 50 × 25 × 15 mm, da misurare; autonomia 30–45 min come obiettivo, non dato misurato. Pacco e schema non definitivi. |
+| TD-010 | Roadmap MK2 | Integrare l'elettronica su una PCB unica nella versione successiva. | Non blocca l'integrazione con moduli di MK1. |
+
 ## Decisioni future
 
 Aggiungere una voce quando una decisione viene effettivamente concordata. Modello:

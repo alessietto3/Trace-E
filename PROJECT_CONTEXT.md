@@ -4,16 +4,23 @@
 
 ## Scopo e stato delle informazioni
 
-Il repository contiene il firmware di Trace-E, un robot con otto servi, display TFT e controllo tramite rete locale. Questo documento descrive quanto risulta dal codice e dalla configurazione presenti nel repository; non certifica prove effettuate sul robot fisico. Le caratteristiche non deducibili dai file sono indicate come **Da verificare**.
+Trace-E è un fork di [Sesame Robot](https://github.com/dorianborian/sesame-robot). La cartella [hardware](hardware/README.md) e le guide storiche comprendono materiale Sesame, mentre il [target PlatformIO MK1](firmware/260905-172052-az-delivery-devkit-v4/platformio.ini) identifica il firmware Trace-E. Le dichiarazioni del progetto, le osservazioni dal codice e i collaudi sono distinti; gli esiti e le prove mancanti sono in [PROJECT_STATUS.md](PROJECT_STATUS.md).
 
-## Hardware
+## Perimetro delle versioni
+
+- **MK1:** DevKit e moduli separati. Corpo inferiore e gambe riprendono la geometria Sesame; la testa personalizzata è in lavorazione. Il vano batteria non è ancora stato riprogettato.
+- **MK2:** prevista una PCB unica. Distinta, schema e collaudo MK2 non sono definiti in questa documentazione.
+- Le guide Sesame sono una base per le parti ereditarie, non una conferma di compatibilità con la testa, il display, l'alimentazione o il cablaggio di MK1.
+
+## Hardware MK1
 
 - **Scheda indicata dalla configurazione:** AZ-Delivery DevKit V4.
 - **Microcontrollore indicato dal firmware:** ESP32-WROOM-32.
-- **Servi:** otto canali PWM, configurati a 50 Hz; impulsi configurati nell'intervallo 732–2929 µs e angoli limitati a 0–180°.
+- **Servi previsti per MK1:** otto MG90S; il firmware usa otto canali PWM, configurati a 50 Hz; impulsi configurati nell'intervallo 732–2929 µs e angoli limitati a 0–180°.
 - **Display:** TFT ST7735, risoluzione logica 160×128 in orientamento landscape.
 - **Scheda SD:** MicroSD su SPI, con CS separato dal display.
-- **Alimentazione, modello dei servi, modello esatto del display/SD e cablaggio verificato:** **Da verificare** sul dispositivo.
+- **Da verificare sul dispositivo:** moduli TFT e MicroSD effettivi, cablaggio, assorbimenti e distribuzione dei 5 V. Per il display previsto: logica a 3,3 V e retroilluminazione a 5 V, da confermare sul modulo usato.
+- **Meccanica e alimentazione in lavorazione:** display piatto con calotta curva, USB-C sul retro della testa e spegnimento fisico tramite interruttore bistabile. Supporti display/BMS e coperchio da completare; pacco 2S, ricarica/protezione e ingombri da dimensionare insieme al vano.
 
 ### Mappatura pin riportata nel firmware
 
@@ -25,7 +32,7 @@ Il repository contiene il firmware di Trace-E, un robot con otto servi, display 
 | SPI SCK / MOSI / MISO | 18 / 23 / 19 |
 | SD CS | 5 |
 
-SCK e MOSI sono condivisi tra display e SD. Il firmware inizializza il bus SPI con MISO sul GPIO 19 e gestisce separatamente le linee CS.
+Questa tabella descrive il sorgente, non valida il cablaggio fisico. SCK e MOSI sono condivisi tra display e SD. Il firmware inizializza il bus SPI con MISO sul GPIO 19 e gestisce separatamente le linee CS.
 
 ## Architettura software
 
@@ -36,7 +43,7 @@ SCK e MOSI sono condivisi tra display e SD. Il firmware inizializza il bus SPI c
 - **Monitor seriale:** 115200 baud.
 - **Ambienti:** `az-delivery-devkit-v4` per il caricamento standard e `az-delivery-devkit-v4-ota` per OTA via `espota`.
 
-Il programma principale è `src/Trace-E-firmware-main.ino`. È un firmware monolitico che coordina inizializzazione hardware, rete, server, comandi, servi, animazioni e SD. `loop()` serve DNS e HTTP, gestisce OTA e aggiornamento Wi-Fi, aggiorna le animazioni e avvia la sequenza associata al comando corrente. Alcune sequenze di movimento contengono attese; `delayWithFace()` continua a servire rete, OTA e animazione durante le attese.
+Il progetto PlatformIO è sotto `firmware/260905-172052-az-delivery-devkit-v4/`. Il programma principale è [`src/Trace-E-firmware-main.ino`](firmware/260905-172052-az-delivery-devkit-v4/src/Trace-E-firmware-main.ino). È un firmware monolitico che coordina inizializzazione hardware, rete, server, comandi, servi, animazioni e SD. `loop()` serve DNS e HTTP, gestisce OTA e aggiornamento Wi-Fi, aggiorna le animazioni e avvia la sequenza associata al comando corrente. Alcune sequenze di movimento contengono attese; `delayWithFace()` continua a servire rete, OTA e animazione durante le attese.
 
 ### Componenti funzionali
 
@@ -77,7 +84,9 @@ Sono inoltre usate API Arduino/ESP32 per Wi-Fi, OTA, HTTP, DNS, mDNS, SPI e SD. 
 
 Gli script in `scripts/` esportano bitmap verso file binari, convertono immagini in formato monocromatico e preparano l'autenticazione per l'upload OTA. Non documentare né copiare in questi file o nei documenti valori segreti.
 
-## Struttura del repository
+## Struttura del progetto PlatformIO
+
+I percorsi seguenti sono relativi a `firmware/260905-172052-az-delivery-devkit-v4/`.
 
 | Percorso | Ruolo osservato |
 |---|---|
