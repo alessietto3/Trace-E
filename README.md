@@ -12,6 +12,7 @@ Trace-E è un quadrupede sperimentale derivato da [Sesame Robot](https://github.
 - [Stato del progetto](PROJECT_STATUS.md): cosa è stato assemblato, cosa è nel sorgente, cosa non è ancora collaudato.
 - [Contesto tecnico](PROJECT_CONTEXT.md): hardware, pinout, firmware, rete e periferiche.
 - [Decisioni tecniche](TECHNICAL_DECISIONS.md) e [attività da completare](TODO.md).
+- [Catalogo delle espressioni TFT](docs/trace-e/expressions.md): emozioni, animazioni, Talk Mode e frame su MicroSD.
 - [Indice documentazione](docs/README.md) e [percorso per immagini e render Trace-E](docs/images/trace-e/README.md).
 
 ## Firmware MK1

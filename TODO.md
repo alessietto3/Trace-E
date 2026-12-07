@@ -13,7 +13,7 @@ Priorità riferite a riduzione del rischio e verificabilità. Le attività non i
 - [ ] Eseguire e registrare una build PlatformIO dell'ambiente standard da una copia pulita, senza flash; registrare commit, dipendenze risolte (inclusa ESP32Servo) e hash dell'artefatto.
 - [ ] Eseguire e registrare una build PlatformIO dell'ambiente OTA senza esporre segreti nei log condivisi.
 - [ ] Collaudare in modo incrementale i servi: corrispondenza dei canali, direzione, limiti, subtrim e stabilità dell'alimentazione.
-- [ ] Verificare TFT e MicroSD sul cablaggio reale, incluso il bus SPI condiviso.
+- [ ] Verificare TFT e MicroSD sul cablaggio reale, incluso il bus SPI condiviso. Provare fallback SD, Talk Mode solo faccia e ritorno a idle dopo il blink; vedere il [catalogo TFT](docs/trace-e/expressions.md).
 - [ ] Provare access point, captive portal, connessione station, provisioning runtime e fallback AP-only.
 - [ ] Provare OTA su rete controllata e documentare prerequisiti e recupero in caso di aggiornamento fallito.
 

@@ -22,6 +22,13 @@ Ultimo aggiornamento documentale: 2026-12-07. Revisione del sorgente alla base `
 | Wi-Fi, captive portal, HTTP/API | Modalità AP e station, provisioning e comandi di controllo | Avvio AP, passaggio/fallback di rete e risposte attese |
 | mDNS, OTA e seriale | Codice di annuncio, aggiornamento e diagnostica | Verifica separata su rete di prova e procedura di recupero OTA |
 
-Nessun risultato di build pulita o collaudo integrato è registrato nei documenti consultati. Questo non esclude prove individuali fatte in precedenza. Non confondere assemblaggio con verifica funzionale.
+## Evidenze storiche su GitHub
+
+| Fonte | Cosa riporta | Cosa non dimostra |
+| --- | --- | --- |
+| [PR #1](https://github.com/alessietto3/Trace-E/pull/1) | Upgrade al display TFT riuscito. | Non documenta la matrice delle espressioni o una prova sul firmware attuale. |
+| [PR #3](https://github.com/alessietto3/Trace-E/pull/3) | Motori provati e robot assemblato. Registra anche lo spostamento delle facce su SD e l'aggiunta dell'upload Wi-Fi OTA. | Non riporta misure o esiti per singolo servo, né un esito separato di upload o recupero OTA. |
+
+I resoconti storici sono distinti da una nuova prova. Non c'è un risultato registrato per una build pulita o un collaudo integrato alla revisione di riferimento. Per le funzioni del display e le verifiche ancora aperte: [catalogo TFT](docs/trace-e/expressions.md).
 
 Per l'ordine dei lavori vedere [TODO.md](TODO.md); per pinout, fonti del firmware e limiti consultare [PROJECT_CONTEXT.md](PROJECT_CONTEXT.md).

@@ -3,6 +3,7 @@
 ## Trace-E MK1
 
 - [Contesto tecnico](../PROJECT_CONTEXT.md), [stato](../PROJECT_STATUS.md), [decisioni](../TECHNICAL_DECISIONS.md) e [attività](../TODO.md).
+- [Espressioni TFT](trace-e/expressions.md): catalogo, comportamenti nel firmware e verifiche aperte.
 - [Immagini e render Trace-E](images/trace-e/README.md): cartella dedicata alle immagini approvate della testa, del corpo e del vano batteria.
 
 ## Materiale originale Sesame
