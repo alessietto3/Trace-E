@@ -24,6 +24,14 @@ La data di aggiornamento di queste voci è 2026-12-07; non sostituisce la data o
 | TD-009 | Direzione MK1, non finalizzata | Valutare pacco 2S (7,4 V nominali) con ricarica/protezione e misura di temperatura; usare moduli pronti per MK1. | Vincolo iniziale circa 50 × 25 × 15 mm, da misurare; autonomia 30–45 min come obiettivo, non dato misurato. Pacco e schema non definitivi. |
 | TD-010 | Roadmap MK2 | Integrare l'elettronica su una PCB unica nella versione successiva. | Non blocca l'integrazione con moduli di MK1. |
 
+## Decisioni approvate il 2026-12-15
+
+| ID | Data | Stato | Decisione | Motivazione | Alternative / note |
+|---|---|---|---|---|---|
+| TD-011 | 2026-12-15 | Approvata — roadmap MK2 | Riservare alla MK2 i due indicatori luminosi laterali ai lati della visiera, illustrati nel Concept testa v1.1. La MK1 non prevede LED laterali né relative aperture dedicate. | Semplificare costruzione e cablaggio MK1; conservare il riferimento estetico per MK2. | LED RGB per ricarica, Wi-Fi, stato operativo ed errori: proposta da valutare, non specifica approvata. |
+
+Il Concept testa v1.1 prevede calotta rossa arrotondata e visiera blu. Le quote illustrate, l'inclinazione e gli ingombri non sono validati CAD; il render non costituisce un disegno esecutivo. Il progetto MK2 verrà definito separatamente in futuro; questa registrazione non ne autorizza l'avvio né modifica la baseline hardware MK1.
+
 ## Decisioni future
 
 Aggiungere una voce quando una decisione viene effettivamente concordata. Modello:
